@@ -1,4 +1,3 @@
-# santzss.github.io
 
     SOBRE O PROJETO:
 SantzssTrader é uma dashboard de mercado cripto, com foco em leitura rápida, visual mais refinado e narrativa mais próxima de um produto real. A interface mostra os ativos com melhor desempenho, os ativos em correção e um painel principal com dados de preço, variação, market cap, volume e distância da máxima histórica. O projeto apresenta uma página de login, com opção de compras de criptomoedas simuladas, integradas diretamente na dashboard.
