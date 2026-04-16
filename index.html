@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SantzssTrader | Criptomoedas</title>
+    <meta
+      name="description"
+      content="Dashboard de mercado cripto com leitura profissional, autenticação local e fluxo de compra simulada."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark">ST</span>
+          <span class="brand-copy">
+            <strong>SantzssTrader</strong>
+            <small>Radar cripto e experiência de compra simulada</small>
+          </span>
+        </a>
+
+        <nav class="topbar-actions">
+          <a class="nav-link is-active" href="./index.html">Painel</a>
+          <a class="nav-link" href="./buy.html">Comprar</a>
+          <a class="nav-link" href="./login.html" data-auth-link>Entrar</a>
+          <button type="button" class="ghost-button" data-auth-action="logout" hidden>
+            Sair
+          </button>
+        </nav>
+      </header>
+
+      <header class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Radar de mercado</p>
+          <h1>
+            Acompanhe os ativos em destaque e conduza o fluxo até a compra simulada
+          </h1>
+          <p class="hero-text">
+            Um painel objetivo para acompanhar os principais movimentos do mercado.
+            Os dados são organizados para facilitar a leitura e direcionar a navegação
+            até o fluxo de compra simulada.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#market-panel">Ver mercado</a>
+            <a class="secondary-button" href="./buy.html">Ir para compra</a>
+          </div>
+        </div>
+
+        <div class="hero-meta">
+          <div class="meta-card">
+            <span class="meta-label">Atualização</span>
+            <strong id="last-updated">Aguardando consulta</strong>
+            <small class="meta-note">Cotação baseada na API CoinPaprika</small>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">Sessão</span>
+            <strong id="session-status" data-auth-state>Visitante</strong>
+            <small class="meta-note" id="session-callout">
+              Faça login para salvar ordens simuladas e acessar a página de compra.
+            </small>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">Ambiente</span>
+            <strong>Modo demonstrativo</strong>
+            <small class="meta-note">
+              O fluxo de compra não envia ordens reais ao mercado.
+            </small>
+          </div>
+        </div>
+      </header>
+
+      <section class="controls panel">
+        <div class="control-group">
+          <span class="control-label">Janela de variação</span>
+          <div class="segmented-control" id="window-controls">
+            <button type="button" class="control-button" data-window="30m">
+              30 min
+            </button>
+            <button type="button" class="control-button" data-window="1h">
+              1h
+            </button>
+            <button type="button" class="control-button is-active" data-window="24h">
+              24h
+            </button>
+            <button type="button" class="control-button" data-window="7d">
+              7 dias
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Moeda de referência</span>
+          <div class="segmented-control" id="currency-controls">
+            <button
+              type="button"
+              class="control-button is-active"
+              data-currency="USD"
+            >
+              USD
+            </button>
+            <button type="button" class="control-button" data-currency="BRL">
+              BRL
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="refresh-button" id="refresh-button">
+          Atualizar mercado
+        </button>
+      </section>
+
+      <section class="feedback" id="feedback-message" aria-live="polite">
+        Carregando dados de mercado para montar o painel.
+      </section>
+
+      <section class="summary-grid" id="summary-grid"></section>
+
+      <section class="spotlight-grid">
+        <article class="panel spotlight-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Momentum positivo</p>
+              <h2>Ativos em destaque</h2>
+            </div>
+            <span class="section-tag" id="gainers-tag">Considerando 24h</span>
+          </div>
+          <div class="coin-list" id="gainers-list"></div>
+        </article>
+
+        <article class="panel spotlight-panel negative">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Pressão vendedora</p>
+              <h2>Ativos em correção</h2>
+            </div>
+            <span class="section-tag" id="losers-tag">Considerando 24h</span>
+          </div>
+          <div class="coin-list" id="losers-list"></div>
+        </article>
+      </section>
+
+      <section class="panel table-panel" id="market-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Leitura ampliada</p>
+            <h2>Painel principal de mercado</h2>
+          </div>
+          <span class="section-tag" id="table-tag">Maiores movimentos do período</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ativo</th>
+                <th>Preço</th>
+                <th>Variação</th>
+                <th>Market cap</th>
+                <th>Volume 24h</th>
+                <th>Distância da máxima</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="market-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="insight-grid">
+        <section class="panel narrative-panel">
+          <div>
+            <p class="eyebrow">Leitura editorial</p>
+            <h2>Um painel projetado para reduzir ruído e apoiar decisões</h2>
+          </div>
+
+          <div class="narrative-content">
+            <p>
+              A análise prioriza capitalização e volume para destacar os movimentos mais relevantes,
+              reduzindo ruído de ativos com baixa liquidez.
+            </p>
+            <p id="market-snapshot">
+              Após o carregamento, este espaço resume os principais destaques do período.
+            </p>
+          </div>
+        </section>
+
+        <section class="panel narrative-panel compact">
+          <div>
+            <p class="eyebrow">Fluxo do produto</p>
+            <h2>Da análise ao registro da ordem</h2>
+          </div>
+
+          <div class="narrative-content">
+            <p>
+              O projeto inclui autenticação local e um fluxo de compra simulada,
+              aproximando a experiência de um ambiente real.
+            </p>
+              Uma versão completa exigiria backend, integração com corretoras
+              e conformidade regulatória.
+            </p>
+          </div>
+        </section>
+      </section>
+    </div>
+
+    <script src="./auth.js"></script>
+    <script src="./dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SantzssTrader | Comprar</title>
+    <meta
+      name="description"
+      content="Pagina de compra simulada para criptomoedas, conectada ao painel com dados de mercado em tempo real."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="subpage-body" data-requires-auth="true">
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark">ST</span>
+          <span class="brand-copy">
+            <strong>SantzssTrader</strong>
+            <small>Radar cripto e experiencia de compra simulada</small>
+          </span>
+        </a>
+
+        <nav class="topbar-actions">
+          <a class="nav-link" href="./index.html">Painel</a>
+          <a class="nav-link is-active" href="./buy.html">Comprar</a>
+          <a class="nav-link" href="./login.html" data-auth-link>Entrar</a>
+          <button type="button" class="ghost-button" data-auth-action="logout" hidden>
+            Sair
+          </button>
+        </nav>
+      </header>
+
+      <section class="panel page-hero">
+        <div>
+          <p class="eyebrow">Fluxo de compra</p>
+          <h1 class="page-title">Monte uma ordem com aparencia de produto real</h1>
+          <p class="page-copy">
+            Esta area usa o mesmo mercado do painel principal e registra compras
+            simuladas com base na cotacao mais recente disponivel.
+          </p>
+        </div>
+
+        <div class="hero-meta">
+          <div class="meta-card">
+            <span class="meta-label">Conta conectada</span>
+            <strong data-auth-name>Convidado</strong>
+            <small class="meta-note" data-auth-email>
+              Entre para salvar ordens simuladas
+            </small>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">Modo</span>
+            <strong>Ambiente demonstrativo</strong>
+            <small class="meta-note">Nenhuma ordem real e enviada ao mercado</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="purchase-grid">
+        <article class="panel purchase-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Nova ordem</p>
+              <h2>Configurar compra</h2>
+            </div>
+          </div>
+
+          <form id="purchase-form" class="purchase-form" novalidate>
+            <label class="field">
+              <span>Criptomoeda</span>
+              <select id="asset-select" name="asset" required></select>
+            </label>
+
+            <div class="form-row">
+              <label class="field">
+                <span>Moeda de pagamento</span>
+                <select id="currency-select" name="currency">
+                  <option value="USD">USD</option>
+                  <option value="BRL">BRL</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Metodo</span>
+                <select id="payment-method" name="paymentMethod">
+                  <option value="PIX">PIX</option>
+                  <option value="Transferencia">Transferencia</option>
+                  <option value="Cartao">Cartao</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Valor da ordem</span>
+              <input
+                id="amount-input"
+                name="amount"
+                type="number"
+                min="50"
+                step="0.01"
+                value="500"
+                required
+              />
+            </label>
+
+            <button type="submit" class="primary-button full-width">
+              Confirmar compra simulada
+            </button>
+          </form>
+
+          <p class="form-feedback" id="purchase-feedback" aria-live="polite">
+            Escolha um ativo e ajuste o valor para visualizar a estimativa.
+          </p>
+        </article>
+
+        <aside class="panel purchase-summary">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Resumo</p>
+              <h2>Leitura da ordem</h2>
+            </div>
+          </div>
+
+          <div class="detail-list" id="order-preview"></div>
+        </aside>
+      </section>
+
+      <section class="panel orders-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Historico local</p>
+            <h2>Ordens simuladas registradas</h2>
+          </div>
+        </div>
+
+        <div id="orders-list" class="orders-list"></div>
+      </section>
+    </div>
+
+    <script src="./auth.js"></script>
+    <script src="./buy.js"></script>
+  </body>
+</html>

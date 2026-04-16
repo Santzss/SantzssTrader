@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SantzssTrader | Login</title>
+    <meta
+      name="description"
+      content="Acesso local ao ambiente demonstrativo do projeto de monitoramento e compra simulada de criptomoedas."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="subpage-body">
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark">ST</span>
+          <span class="brand-copy">
+            <strong>SantzssTrader</strong>
+            <small>Radar cripto e experiência de compra simulada</small>
+          </span>
+        </a>
+
+        <nav class="topbar-actions">
+          <a class="nav-link" href="./index.html">Painel</a>
+          <a class="nav-link" href="./buy.html">Comprar</a>
+          <a class="nav-link is-active" href="./login.html" data-auth-link>Entrar</a>
+          <button type="button" class="ghost-button" data-auth-action="logout" hidden>
+            Sair
+          </button>
+        </nav>
+      </header>
+
+      <main class="auth-layout">
+        <section class="panel auth-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Acesso</p>
+              <h1 class="page-title">Acesse para liberar a área de compra</h1>
+            </div>
+          </div>
+          <p class="page-copy">
+            Este login funciona como uma sessão local de demonstração. Ele libera a
+            pagina de compra simulada e salva suas ordens no navegador.
+          </p>
+          <form id="login-form" class="auth-form" novalidate>
+            <label class="field">
+            </p>
+              <span>Nome</span>
+              <input
+                id="login-name"
+                name="name"
+                type="text"
+                placeholder="Como você gostaria de ser identificado"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>E-mail</span>
+              <input
+                id="login-email"
+                name="email"
+                type="email"
+                placeholder="voce@empresa.com"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Senha</span>
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                placeholder="Utilize pelo menos 6 caracteres"
+                required
+              />
+            </label>
+
+            <button type="submit" class="primary-button full-width">
+              Acessar ambiente
+            </button>
+          </form>
+
+          <p class="form-feedback" id="login-feedback" aria-live="polite">
+            Preencha seus dados para iniciar a sessão local.
+          </p>
+        </section>
+
+        <aside class="panel auth-aside">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Benefícios do acesso</p>
+              <h2>Uma experiência mais completa</h2>
+            </div>
+          </div>
+
+          <div class="feature-list">
+            <article class="feature-card">
+              <strong>Sessão persistente</strong>
+              <p>Seu acesso permanece salvo localmente até que você encerre a sessão.</p>
+            </article>
+
+            <article class="feature-card">
+              <strong>Compra simulada</strong>
+              <p>Selecione ativos, estime quantidades e registre ordens simuladas.</p>
+            </article>
+
+            <article class="feature-card">
+              <strong>Base para evolução</strong>
+              <p>
+                Estrutura pronta para integração futura com backend seguro e serviços reais.
+              </p>
+            </article>
+
+            <article class="notice-card">
+            <strong>Observação</strong>
+            <p>
+              Login desenvolvido para demonstrar fluxo de produto, navegação e experiência de uso.
+            </p>
+        </article>
+    </div>
+
+    <script src="./auth.js"></script>
+    <script src="./login.js"></script>
+  </body>
+</html>
